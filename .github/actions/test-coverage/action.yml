@@ -23,7 +23,7 @@ runs:
     - name: ci/get-last-run-id
       if: github.event_name == 'pull_request'
       id: get-last-run-id
-      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
       continue-on-error: true
       with:
         path: run-id.txt
@@ -45,7 +45,7 @@ runs:
     - name: ci/download-main-coverage
       if: env.HAS_MAIN_RUN_ID == 'true'
       continue-on-error: true
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
       with:
         name: test-coverage-result-${{ env.LAST_RUN_ID }}
         path: main-coverage/
@@ -101,7 +101,7 @@ runs:
 
     - name: ci/post-coverage-report
       if: env.HAS_COVERAGE_FROM_MAIN == 'true' && env.IS_FORK == 'false'
-      uses: thollander/actions-comment-pull-request@v3
+      uses: thollander/actions-comment-pull-request@65f9e5c9a1f2cd378bd74b2e057c9736982a8e74 # v3
       with:
         message: ${{ env.report }}
         comment-tag: coverage-report
@@ -118,7 +118,7 @@ runs:
     - name: ci/upload-coverage
       if: github.ref_name == 'main'
       id: upload-coverage
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: test-coverage-result-${{ inputs.run_id }}
         path: coverage/coverage-summary.json
@@ -140,7 +140,7 @@ runs:
 
     - name: ci/cache-run-id-file
       if: env.UPLOAD_SUCCESS == 'true'
-      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
       with:
         path: run-id.txt
         key: last-run-id-${{ inputs.run_id }}
